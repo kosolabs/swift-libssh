@@ -7,7 +7,7 @@ on:
 jobs:
   functional-tests:
     name: Functional Tests
-    runs-on: macos-latest
+    runs-on: ${{ vars.USE_STANDBY_RUNNERS && 'standby-macos' || 'macos-latest' }}
 
     steps:
     - name: Checkout code
@@ -21,7 +21,7 @@ jobs:
         sudo createhomedir -c -u myuser
         sudo dseditgroup -o edit -a myuser -t user com.apple.access_ssh
 
-        chmod o+rx "$HOME" "$HOME/work" "$RUNNER_WORKSPACE" "$GITHUB_WORKSPACE"
+        chmod o+rx "$HOME" "$(dirname "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE" "$GITHUB_WORKSPACE"
         chmod 777 scripts/test_server
 
     - name: Start SSH test server
